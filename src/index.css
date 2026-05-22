@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Base typography */
+body {
+  @apply font-sans text-neutral-800;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-serif;
+}
+
+/* Ken Burns slow zoom for hero background */
+@keyframes ken-burns {
+  0%   { transform: scale(1)    translate(0,    0); }
+  33%  { transform: scale(1.06) translate(-1%, -0.5%); }
+  66%  { transform: scale(1.04) translate(0.5%, 0.5%); }
+  100% { transform: scale(1)    translate(0,    0); }
+}
+
+.animate-ken-burns {
+  animation: ken-burns 22s ease-in-out infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
